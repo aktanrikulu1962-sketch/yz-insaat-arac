@@ -1,0 +1,91 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 307.0,
+      "max": 3469.0,
+      "medyan": 1818.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Antalya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 13981519.1,
+    "rmse": 19435515.856796138,
+    "r2": 0.9272483449205984
+  },
+  "taban": {
+    "mae": 58208608.46875,
+    "rmse": 72193380.25536373,
+    "r2": -0.003796061621558877
+  },
+  "algoritma": "Rastgele orman",
+  "parametreler": {
+    "n_estimators": 200,
+    "on_isleme": "OneHotEncoder(handle_unknown=ignore) + StandardScaler",
+    "hedef_donusumu": "yok",
+    "cv": "KFold(5, shuffle, random_state=42)"
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi yalnızca 400 satır içerir; bu aralığın dışındaki alan, kat sayısı veya inşaat yılında tahmin güvenilmezdir.",
+    "Eğitimde hiç görülmemiş bir şehir veya zemin sınıfı gelirse model o bilgiyi yok sayar ve tahmin yalnızca sayısal sütunlara dayanır.",
+    "Yalnızca tablodaki beş özelliği görür; proje süresi, malzeme fiyatları ve işçilik gibi etkiler modelde yoktur, bu yüzden gerçek maliyet tahminden sapabilir.",
+    "Rastgele orman eğitimde gördüğü maliyet aralığının dışına çıkamaz; çok büyük veya çok küçük projelerde tahmin sistematik olarak olduğundan düşük ya da yüksek kalır."
+  ],
+  "veri_ozeti": "d23e095e142a251d29118346b72f8c2de6f6d6cd0b4f58385e1c8048acd8b101",
+  "paket_no": 2022232030,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-11-30"
+}
